@@ -54,7 +54,13 @@ vim.keymap.set("t", "<leader>tt", function()
 end, { desc = "Close active terminal" })
 
 -- persistent TUI terminals
-local claude = Terminal:new({ cmd = "claude", count = 100, direction = "float", hidden = true })
+-- claude runs inside herdr (one agent per project) and this float attaches to it; see the script
+local claude = Terminal:new({
+	cmd = vim.fn.stdpath("config") .. "/scripts/herdr-claude.sh",
+	count = 100,
+	direction = "float",
+	hidden = true,
+})
 
 local lazygit = Terminal:new({ cmd = "lazygit", count = 102, direction = "float", hidden = true })
 
