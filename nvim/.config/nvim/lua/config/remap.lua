@@ -16,7 +16,10 @@ vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result, centered" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Prev search result, centered" })
 
 -- terminal
-vim.keymap.set("n", "<leader>tt", "<cmd>ToggleTerm<cr>", { desc = "Toggle terminal" })
+-- <cmd> drops the count, so pass v:count to select the terminal: 1<leader>tt, 2<leader>tt, etc.
+vim.keymap.set("n", "<leader>tt", function()
+	vim.cmd((vim.v.count > 0 and vim.v.count or "") .. "ToggleTerm")
+end, { desc = "Toggle terminal (by number)" })
 
 -- paste and copy again to buffer
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without losing buffer" })
