@@ -5,6 +5,7 @@
 
 	// Let NeoVintageous handle ctrl keys (<C-d>, <C-u>, <C-v>, ...)
 	"vintageous_use_ctrl_keys": true,
-	"index_files": true,
+	"index_files": false,
 	"neovintageous_build_version": 13200,
+	"font_size": 30,
 }
