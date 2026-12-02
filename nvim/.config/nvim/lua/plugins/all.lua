@@ -66,6 +66,9 @@ return {
 						gofumpt = true,
 						analyses = { unusedparams = true, shadow = true },
 						staticcheck = true,
+						-- Load files behind these build tags (e2e suites), so
+						-- that go to definition works in them.
+						buildFlags = { "-tags=e2e,subclients_screening" },
 					},
 				},
 			})
