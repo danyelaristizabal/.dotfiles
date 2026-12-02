@@ -27,12 +27,47 @@ local cheatsheetHotkey = { mods = { "alt" }, key = "/" }
 ---------------------------------------------------------------------------
 hs.window.animationDuration = 0
 
+-- Caps Lock and fn are left out on purpose: Caps Lock can stay on for a long time
+local launchBlockingMods = { "cmd", "alt", "shift", "ctrl" }
+
+local function modifiersHeld()
+	local mods = hs.eventtap.checkKeyboardModifiers()
+	for _, m in ipairs(launchBlockingMods) do
+		if mods[m] then
+			return true
+		end
+	end
+	return false
+end
+
+-- Some apps change how they start when a modifier is held at launch
+-- (Sublime Text opens in safe mode if Option is held), and the hotkey
+-- modifiers are usually still held here. Launch only after release.
+-- Keep a reference so the garbage collector does not stop pending timers
+local pendingLaunches = {}
+
+local function launchWhenModifiersReleased(name)
+	if not modifiersHeld() then
+		hs.application.launchOrFocus(name)
+		return
+	end
+	if pendingLaunches[name] then
+		return
+	end
+	pendingLaunches[name] = hs.timer.waitUntil(function()
+		return not modifiersHeld()
+	end, function()
+		pendingLaunches[name] = nil
+		hs.application.launchOrFocus(name)
+	end, 0.05)
+end
+
 local function runOrRaise(name)
 	local app = hs.application.get(name)
 
 	-- 1. Not running → launch
 	if not app then
-		hs.application.launchOrFocus(name)
+		launchWhenModifiersReleased(name)
 		return
 	end
 
